@@ -9,4 +9,14 @@ class TestPersonne {
     void testFindAll() throws SQLException {
         assertEquals(4, Personne.findAll().size());
     }
+
+    @Test
+    void testFindById() throws SQLException {
+        assertNotNull(Personne.findById(1));
+    }
+
+    @Test
+    void testFindByIdInexistant() throws SQLException {
+        assertNull(Personne.findById(100));
+    }
 }

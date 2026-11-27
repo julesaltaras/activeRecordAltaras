@@ -1,9 +1,6 @@
 package activeRecord;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 
 public class Personne {
@@ -35,5 +32,25 @@ public class Personne {
         rs.close();
         stmt.close();
         return liste;
+    }
+
+    public static Personne findById(int id) throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement("SELECT * FROM personne WHERE id=?");
+        prep.setInt(1, id);
+        ResultSet rs = prep.executeQuery();
+
+        Personne p = null;
+
+        if (rs.next()) {
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
+            p = new Personne(nom, prenom);
+            p.id = id;
+        }
+
+        rs.close();
+        prep.close();
+        return p;
     }
 }
