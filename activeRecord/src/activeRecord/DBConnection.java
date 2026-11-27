@@ -9,13 +9,23 @@ public class DBConnection {
     private static String password = "";
     private static String serveur = "127.0.0.1:3306";
 
-    private DBConnection() {}
+    private DBConnection() throws SQLException {
+        connect = DriverManager.getConnection(
+                "jdbc:mysql://" + serveur + "/" + nomDB, user, password);
+    }
 
-    public static Connection getConnection() throws SQLException {
+    public static synchronized Connection getConnection() throws SQLException {
         if (connect == null || connect.isClosed()) {
-            connect = DriverManager.getConnection(
-                    "jdbc:mysql://" + serveur + "/" + nomDB, user, password);
+            new DBConnection();
         }
         return connect;
+    }
+
+    public static synchronized void setNomDB(String nomDB) throws SQLException {
+        if (connect != null) {
+            connect.close();
+        }
+        DBConnection.nomDB = nomDB;
+        connect = null;
     }
 }
