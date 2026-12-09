@@ -14,4 +14,10 @@ class TestFilm {
     void testFindByIdInexistant() throws SQLException {
         assertNull(Film.findById(100));
     }
+    
+    @Test
+    void testGetRealisateur() throws SQLException {
+        Film f = Film.findById(1);
+        assertEquals(1, f.getRealisateur().getId());
+    }
 }

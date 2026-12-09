@@ -34,4 +34,8 @@ public class Film {
         prep.close();
         return f;
     }
+
+    public Personne getRealisateur() throws SQLException {
+        return Personne.findById(id_real);
+    }
 }
