@@ -138,4 +138,8 @@ public class Film {
         prep.close();
         return liste;
     }
+
+    public int getId() {
+        return id;
+    }
 }
