@@ -73,4 +73,23 @@ class TestFilm {
         Personne p = Personne.findById(1);
         assertEquals(1, Film.findByRealisateur(p).size());
     }
+
+    @Test
+    void testRealisateurAbsent() {
+        Personne p = new Personne("Dupont", "Jean");
+        Film f = new Film("Alien", p);
+        assertThrows(RealisateurAbsentException.class, () -> f.save());
+    }
+
+    @Test
+    void testRealisateurNonEnregistre() throws SQLException {
+        Personne p = new Personne("Dupont", "Jean");
+        assertEquals(0, Film.findByRealisateur(p).size());
+    }
+
+    @Test
+    void testSuppressionRealisateur() throws SQLException {
+        Personne p = Personne.findById(1);
+        assertThrows(SQLException.class, () -> p.delete());
+    }
 }
