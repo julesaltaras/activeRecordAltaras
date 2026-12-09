@@ -1,5 +1,7 @@
 package activeRecord;
 import java.sql.*;
+import java.util.ArrayList;
+
 public class Film {
     private int id = -1;
     private String titre;
@@ -114,5 +116,26 @@ public class Film {
 
     public String getTitre() {
         return titre;
+    }
+
+    public static ArrayList<Film> findByRealisateur(Personne p) throws SQLException {
+        ArrayList<Film> liste = new ArrayList<>();
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement("SELECT * FROM film WHERE id_rea=?");
+        prep.setInt(1, p.getId());
+        ResultSet rs = prep.executeQuery();
+
+        while (rs.next()) {
+            int id = rs.getInt("id");
+            String titre = rs.getString("titre");
+            int id_real = rs.getInt("id_rea");
+
+            Film f = new Film(id, titre, id_real);
+            liste.add(f);
+        }
+
+        rs.close();
+        prep.close();
+        return liste;
     }
 }

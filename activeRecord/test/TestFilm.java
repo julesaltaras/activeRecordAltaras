@@ -67,4 +67,10 @@ class TestFilm {
         f.delete();
         assertNull(Film.findById(1));
     }
+
+    @Test
+    void testFindByRealisateur() throws SQLException {
+        Personne p = Personne.findById(1);
+        assertEquals(1, Film.findByRealisateur(p).size());
+    }
 }
