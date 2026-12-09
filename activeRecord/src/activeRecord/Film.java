@@ -38,4 +38,18 @@ public class Film {
     public Personne getRealisateur() throws SQLException {
         return Personne.findById(id_real);
     }
+
+    public static void createTable() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        Statement stmt = connect.createStatement();
+        stmt.executeUpdate("CREATE TABLE film (id INT AUTO_INCREMENT PRIMARY KEY, titre VARCHAR(40) NOT NULL, id_rea INT, FOREIGN KEY (id_rea) REFERENCES personne(id))");
+        stmt.close();
+    }
+
+    public static void deleteTable() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        Statement stmt = connect.createStatement();
+        stmt.executeUpdate("DROP TABLE film");
+        stmt.close();
+    }
 }
