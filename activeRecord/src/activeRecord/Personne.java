@@ -73,4 +73,18 @@ public class Personne {
         prep.close();
         return liste;
     }
+
+    public static void createTable() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        Statement stmt = connect.createStatement();
+        stmt.executeUpdate("CREATE TABLE personne (id INT AUTO_INCREMENT PRIMARY KEY, nom VARCHAR(40) NOT NULL, prenom VARCHAR(40) NOT NULL)");
+        stmt.close();
+    }
+
+    public static void deleteTable() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        Statement stmt = connect.createStatement();
+        stmt.executeUpdate("DROP TABLE personne");
+        stmt.close();
+    }
 }
