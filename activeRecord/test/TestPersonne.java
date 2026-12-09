@@ -2,6 +2,9 @@ import activeRecord.Personne;
 import org.junit.jupiter.api.Test;
 import java.sql.SQLException;
 import static org.junit.jupiter.api.Assertions.*;
+import activeRecord.DBConnection;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
 
 class TestPersonne {
 
@@ -27,5 +30,22 @@ class TestPersonne {
     @Test
     void testFindByNameInexistant() throws SQLException {
         assertEquals(0, Personne.findByName("Toto").size());
+    }
+
+    @BeforeEach
+    void init() throws SQLException {
+        DBConnection.setNomDB("testpersonne2");
+        Personne.createTable();
+
+        new Personne("Spielberg", "Steven").save();
+        new Personne("Scott", "Ridley").save();
+        new Personne("Kubrick", "Stanley").save();
+        new Personne("Fincher", "David").save();
+    }
+
+    @AfterEach
+    void fin() throws SQLException {
+        Personne.deleteTable();
+        DBConnection.setNomDB("testpersonne");
     }
 }
