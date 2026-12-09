@@ -53,4 +53,24 @@ public class Personne {
         prep.close();
         return p;
     }
+    public static ArrayList<Personne> findByName(String nom) throws SQLException {
+        ArrayList<Personne> liste = new ArrayList<>();
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement("SELECT * FROM personne WHERE nom=?");
+        prep.setString(1, nom);
+        ResultSet rs = prep.executeQuery();
+
+        while (rs.next()) {
+            String prenom = rs.getString("prenom");
+            int id = rs.getInt("id");
+
+            Personne p = new Personne(nom, prenom);
+            p.id = id;
+            liste.add(p);
+        }
+
+        rs.close();
+        prep.close();
+        return liste;
+    }
 }

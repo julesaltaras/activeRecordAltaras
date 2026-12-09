@@ -19,4 +19,13 @@ class TestPersonne {
     void testFindByIdInexistant() throws SQLException {
         assertNull(Personne.findById(100));
     }
+    @Test
+    void testFindByName() throws SQLException {
+        assertEquals(1, Personne.findByName("Spielberg").size());
+    }
+
+    @Test
+    void testFindByNameInexistant() throws SQLException {
+        assertEquals(0, Personne.findByName("Toto").size());
+    }
 }
