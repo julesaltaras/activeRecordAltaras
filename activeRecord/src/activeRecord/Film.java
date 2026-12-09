@@ -52,4 +52,67 @@ public class Film {
         stmt.executeUpdate("DROP TABLE film");
         stmt.close();
     }
+
+    public void save() throws SQLException, RealisateurAbsentException {
+        if (id_real == -1) {
+            throw new RealisateurAbsentException();
+        }
+
+        if (id == -1) {
+            saveNew();
+        } else {
+            update();
+        }
+    }
+
+    private void saveNew() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement(
+                "INSERT INTO film (titre, id_rea) VALUES (?,?)",
+                Statement.RETURN_GENERATED_KEYS);
+
+        prep.setString(1, titre);
+        prep.setInt(2, id_real);
+        prep.executeUpdate();
+
+        ResultSet rs = prep.getGeneratedKeys();
+        if (rs.next()) {
+            id = rs.getInt(1);
+        }
+
+        rs.close();
+        prep.close();
+    }
+
+    private void update() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement(
+                "UPDATE film SET titre=?, id_rea=? WHERE id=?");
+
+        prep.setString(1, titre);
+        prep.setInt(2, id_real);
+        prep.setInt(3, id);
+        prep.executeUpdate();
+        prep.close();
+    }
+
+    public void delete() throws SQLException {
+        if (id != -1) {
+            Connection connect = DBConnection.getConnection();
+            PreparedStatement prep = connect.prepareStatement(
+                    "DELETE FROM film WHERE id=?");
+            prep.setInt(1, id);
+            prep.executeUpdate();
+            prep.close();
+            id = -1;
+        }
+    }
+
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
+
+    public String getTitre() {
+        return titre;
+    }
 }
