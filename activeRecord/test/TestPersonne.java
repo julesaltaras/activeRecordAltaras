@@ -55,4 +55,20 @@ class TestPersonne {
         p.delete();
         assertNull(Personne.findById(1));
     }
+
+    @Test
+    void testSaveNew() throws SQLException {
+        Personne p = new Personne("Dupont", "Jean");
+        p.save();
+        assertEquals(5, Personne.findAll().size());
+    }
+
+    @Test
+    void testUpdate() throws SQLException {
+        Personne p = Personne.findById(1);
+        p.setNom("Dupont");
+        p.save();
+        assertEquals(1, Personne.findByName("Dupont").size());
+        assertEquals(4, Personne.findAll().size());
+    }
 }

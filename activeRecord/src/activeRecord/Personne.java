@@ -98,4 +98,46 @@ public class Personne {
             id = -1;
         }
     }
+
+    public void save() throws SQLException {
+        if (id == -1) {
+            saveNew();
+        } else {
+            update();
+        }
+    }
+
+    private void saveNew() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement(
+                "INSERT INTO personne (nom, prenom) VALUES (?,?)",
+                Statement.RETURN_GENERATED_KEYS);
+
+        prep.setString(1, nom);
+        prep.setString(2, prenom);
+        prep.executeUpdate();
+
+        ResultSet rs = prep.getGeneratedKeys();
+        if (rs.next()) {
+            id = rs.getInt(1);
+        }
+        rs.close();
+        prep.close();
+    }
+
+    private void update() throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement(
+                "UPDATE personne SET nom=?, prenom=? WHERE id=?");
+
+        prep.setString(1, nom);
+        prep.setString(2, prenom);
+        prep.setInt(3, id);
+        prep.executeUpdate();
+        prep.close();
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
 }
