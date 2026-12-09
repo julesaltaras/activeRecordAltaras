@@ -1,5 +1,5 @@
 package activeRecord;
-
+import java.sql.*;
 public class Film {
     private int id = -1;
     private String titre;
@@ -14,5 +14,24 @@ public class Film {
         this.id = id;
         this.titre = titre;
         this.id_real = id_real;
+    }
+
+    public static Film findById(int id) throws SQLException {
+        Connection connect = DBConnection.getConnection();
+        PreparedStatement prep = connect.prepareStatement("SELECT * FROM film WHERE id=?");
+        prep.setInt(1, id);
+        ResultSet rs = prep.executeQuery();
+
+        Film f = null;
+
+        if (rs.next()) {
+            String titre = rs.getString("titre");
+            int id_real = rs.getInt("id_rea");
+            f = new Film(id, titre, id_real);
+        }
+
+        rs.close();
+        prep.close();
+        return f;
     }
 }
