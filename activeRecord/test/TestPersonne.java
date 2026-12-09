@@ -48,4 +48,11 @@ class TestPersonne {
         Personne.deleteTable();
         DBConnection.setNomDB("testpersonne");
     }
+
+    @Test
+    void testDelete() throws SQLException {
+        Personne p = Personne.findById(1);
+        p.delete();
+        assertNull(Personne.findById(1));
+    }
 }

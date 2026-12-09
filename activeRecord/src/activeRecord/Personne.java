@@ -87,4 +87,15 @@ public class Personne {
         stmt.executeUpdate("DROP TABLE personne");
         stmt.close();
     }
+
+    public void delete() throws SQLException {
+        if (id != -1) {
+            Connection connect = DBConnection.getConnection();
+            PreparedStatement prep = connect.prepareStatement("DELETE FROM personne WHERE id=?");
+            prep.setInt(1, id);
+            prep.executeUpdate();
+            prep.close();
+            id = -1;
+        }
+    }
 }
